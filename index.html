@@ -679,7 +679,7 @@
                 topGroup.appendChild(topHeader);
 
                 const listContainer = document.createElement('div');
-                listContainer.className = "flex flex-col gap-2 overflow-hidden w-full";
+                listContainer.className = "flex flex-col gap-1 overflow-hidden w-full";
 
                 let validItemCount = 0;
                 matchedSchedules.forEach((sch) => {
@@ -691,7 +691,7 @@
                         if (validItemCount < 5) {
                             const badge = document.createElement('div');
                             const customColorStyle = ITEM_COLOR_MAP[sch.color || 'default'] || ITEM_COLOR_MAP['default'];
-                            badge.className = `text-[13px] px-2 py-1 rounded font-bold truncate border shadow-xs ${customColorStyle}`;
+                            badge.className = `text-[13px] px-2 py-0.5 rounded font-bold truncate border shadow-xs ${customColorStyle}`;
                             
                             const gamePrefix = sch.game ? `[${sch.game}] ` : '';
                             badge.innerText = `${gamePrefix}${sch.summary}`;
