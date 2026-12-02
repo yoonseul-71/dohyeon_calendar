@@ -861,17 +861,17 @@
                     const groupBlock = document.createElement('div');
                     groupBlock.className = `flex flex-col gap-0.5 transition ${catDimmed ? 'opacity-30' : 'opacity-100'}`;
 
-                    // 카테고리는 작고 반쪽 형광펜 스타일
+                    // 카테고리는 반쪽 형광펜 스타일 (기존 10px에서 0.2px 키운 10.2px)
                     if (gKey !== '__NONE__') {
                         const hex = getCategoryHex(gKey);
                         const catLabel = document.createElement('div');
                         catLabel.className = "leading-none";
-                        catLabel.innerHTML = `<span class="inline-block text-[10px] font-extrabold text-black hl-half" style="--hl-color:${hex}">${gKey}</span>`;
+                        catLabel.innerHTML = `<span class="inline-block text-[10.2px] font-extrabold text-black hl-half" style="--hl-color:${hex}">${gKey}</span>`;
                         groupBlock.appendChild(catLabel);
                         renderedLines++;
                     }
 
-                    // 상세 일정: 기존 12px(text-xs)에서 0.3px 키운 12.3px 적용
+                    // 상세 일정: 기존 12.3px에서 0.1px 키운 12.4px 적용
                     for (let i = 0; i < itemsInCat.length; i++) {
                         if (renderedLines >= maxLines) {
                             hasOverflow = true;
@@ -882,7 +882,7 @@
                         const itemDimmed = activeCategory !== 'ALL' && !isScheduleHighlighted(sch);
 
                         const detailLine = document.createElement('div');
-                        detailLine.className = `text-[12.3px] font-semibold leading-snug truncate transition px-1 py-0.5 rounded-xs ${bgClass} ${
+                        detailLine.className = `text-[12.4px] font-semibold leading-snug truncate transition px-1 py-0.5 rounded-xs ${bgClass} ${
                             itemDimmed ? 'opacity-30' : 'opacity-100'
                         }`;
                         detailLine.innerText = sch.summary;
