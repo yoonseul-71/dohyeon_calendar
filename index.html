@@ -871,7 +871,7 @@
                         renderedLines++;
                     }
 
-                    // 상세 일정은 원래 크기의 칸 없는 줄글 형태 + 연한 배경 + 진한 검정 글씨
+                    // 상세 일정: 기존 12px(text-xs)에서 0.3px 키운 12.3px 적용
                     for (let i = 0; i < itemsInCat.length; i++) {
                         if (renderedLines >= maxLines) {
                             hasOverflow = true;
@@ -882,7 +882,7 @@
                         const itemDimmed = activeCategory !== 'ALL' && !isScheduleHighlighted(sch);
 
                         const detailLine = document.createElement('div');
-                        detailLine.className = `text-xs font-semibold leading-snug truncate transition px-1 py-0.5 rounded-xs ${bgClass} ${
+                        detailLine.className = `text-[12.3px] font-semibold leading-snug truncate transition px-1 py-0.5 rounded-xs ${bgClass} ${
                             itemDimmed ? 'opacity-30' : 'opacity-100'
                         }`;
                         detailLine.innerText = sch.summary;
