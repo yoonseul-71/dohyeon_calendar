@@ -291,7 +291,6 @@
                             <option value="종겜">종겜</option>
                             <option value="옵치">옵치</option>
                             <option value="배그">배그</option>
-                            <option value="서든">서든</option>
                             <option value="총겜동">총겜동</option>
                             <option value="__CUSTOM__">자유입력 (공약·합방 등)</option>
                         </select>
@@ -432,23 +431,22 @@
         let currentYear = today.getFullYear();
         let currentMonth = today.getMonth();
 
-        const PRESET_CATEGORIES = ['소통', '발로', '옵치', '롤', '마크', '종겜', '배그', '서든', '총겜동'];
+        const PRESET_CATEGORIES = ['소통', '발로', '옵치', '롤', '마크', '종겜', '배그', '총겜동'];
 
-        // 지정된 카테고리 색상 맵 (롤: 연두, 마크: 하늘)
+        // 지정된 카테고리 색상 맵 (배그: 주황, 옵치: 남색)
         const CATEGORY_HEX = {
             '소통': '#e4e4e7', // 연회색
             '발로': '#fbcfe8', // 분홍
-            '옵치': '#fed7aa', // 주황
+            '옵치': '#c7d2fe', // 남색
             '롤':   '#d9f99d', // 연두
             '마크': '#bae6fd', // 하늘
             '종겜': '#e9d5ff', // 보라
-            '배그': '#ffedd5', // 살구
-            '서든': '#e6d5c3', // 연갈색
+            '배그': '#fed7aa', // 주황
             '총겜동': '#99f6e4' // 민트
         };
 
-        // 자유입력(직접 입력한 커스텀 카테고리) 색상: 살구보다 진하되 탁하지 않은 소프트 베이지
-        const CUSTOM_CATEGORY_HEX = '#e7d8c5';
+        // 자유입력(직접 입력한 커스텀 카테고리) 색상: 살구
+        const CUSTOM_CATEGORY_HEX = '#ffedd5';
 
         function getCategoryHex(catName) {
             if (!catName) return CUSTOM_CATEGORY_HEX;
@@ -531,7 +529,7 @@
                 }
             }
 
-            const preferredOrder = ['소통', '발로', '옵치', '롤', '마크', '종겜', '배그', '서든', '총겜동'];
+            const preferredOrder = ['소통', '발로', '옵치', '롤', '마크', '종겜', '배그', '총겜동'];
             return Array.from(found).sort((a, b) => {
                 const ia = preferredOrder.indexOf(a);
                 const ib = preferredOrder.indexOf(b);
@@ -861,7 +859,7 @@
                     const groupBlock = document.createElement('div');
                     groupBlock.className = `flex flex-col gap-0.5 transition ${catDimmed ? 'opacity-30' : 'opacity-100'}`;
 
-                    // 카테고리는 반쪽 형광펜 스타일 (기존 10px에서 0.2px 키운 10.2px)
+                    // 카테고리는 반쪽 형광펜 스타일 (10.2px)
                     if (gKey !== '__NONE__') {
                         const hex = getCategoryHex(gKey);
                         const catLabel = document.createElement('div');
@@ -871,7 +869,7 @@
                         renderedLines++;
                     }
 
-                    // 상세 일정: 기존 12.3px에서 0.1px 키운 12.4px 적용
+                    // 상세 일정 (12.4px)
                     for (let i = 0; i < itemsInCat.length; i++) {
                         if (renderedLines >= maxLines) {
                             hasOverflow = true;
