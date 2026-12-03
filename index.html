@@ -11,9 +11,9 @@
 
         body { font-family: 'Pretendard', sans-serif; }
 
-        /* 월 타이틀 전용 형광펜 하이라이트 ('오늘' 배경 bg-red-50과 동일) */
+        /* 월 타이틀 전용 형광펜 하이라이트 ('전체' 자두빛에서 살짝 연해진 톤) */
         .hl-title {
-            background: linear-gradient(180deg, transparent 56%, #fef2f2 56%);
+            background: linear-gradient(180deg, transparent 56%, #fecdd3 56%);
             padding: 0 6px;
             border-radius: 2px;
         }
@@ -27,7 +27,7 @@
 
         /* 카테고리 풀 색칠 활성 상태 */
         .hl-full {
-            background: var(--hl-color, #fda4af);
+            background: var(--hl-color, #fecdd3);
             padding: 2px 8px;
             border-radius: 4px;
             color: #18181b;
@@ -448,8 +448,8 @@
         // 자유입력(직접 입력한 커스텀 카테고리) 색상: 살구
         const CUSTOM_CATEGORY_HEX = '#ffedd5';
 
-        // '전체' 필터 색상: 자두빛이 도는 레드
-        const ALL_FILTER_HEX = '#fda4af';
+        // '전체' 필터 색상: 자두빛(#fda4af)에서 아주 살짝만 연해진 톤
+        const ALL_FILTER_HEX = '#fecdd3';
 
         function getCategoryHex(catName) {
             if (!catName) return CUSTOM_CATEGORY_HEX;
