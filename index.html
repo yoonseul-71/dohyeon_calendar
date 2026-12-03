@@ -11,9 +11,9 @@
 
         body { font-family: 'Pretendard', sans-serif; }
 
-        /* 월 타이틀 전용 형광펜 하이라이트 */
+        /* 월 타이틀 전용 형광펜 하이라이트 ('오늘' 배경 bg-red-50과 동일) */
         .hl-title {
-            background: linear-gradient(180deg, transparent 56%, #fef08a 56%);
+            background: linear-gradient(180deg, transparent 56%, #fef2f2 56%);
             padding: 0 6px;
             border-radius: 2px;
         }
@@ -27,7 +27,7 @@
 
         /* 카테고리 풀 색칠 활성 상태 */
         .hl-full {
-            background: var(--hl-color, #fef08a);
+            background: var(--hl-color, #fda4af);
             padding: 2px 8px;
             border-radius: 4px;
             color: #18181b;
@@ -448,6 +448,9 @@
         // 자유입력(직접 입력한 커스텀 카테고리) 색상: 살구
         const CUSTOM_CATEGORY_HEX = '#ffedd5';
 
+        // '전체' 필터 색상: 자두빛이 도는 레드
+        const ALL_FILTER_HEX = '#fda4af';
+
         function getCategoryHex(catName) {
             if (!catName) return CUSTOM_CATEGORY_HEX;
             const trimmed = catName.trim();
@@ -557,7 +560,7 @@
             allBtn.className = `transition cursor-pointer text-zinc-900 ${
                 isAllActive ? 'hl-full font-black' : 'hl-half font-extrabold opacity-80 hover:opacity-100'
             }`;
-            allBtn.style.setProperty('--hl-color', '#fef08a');
+            allBtn.style.setProperty('--hl-color', ALL_FILTER_HEX);
             allBtn.innerText = '전체';
             allBtn.onclick = () => window.selectCategory('ALL');
             bar.appendChild(allBtn);
