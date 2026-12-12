@@ -9,13 +9,6 @@
     <style>
         @font-face {
             font-family: 'GmarketSans';
-            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');
-            font-weight: 300;
-            font-style: normal;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'GmarketSans';
             src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
             font-weight: 500;
             font-style: normal;
@@ -31,10 +24,9 @@
 
         body {
             font-family: 'GmarketSans', sans-serif;
-            font-weight: 300;
+            font-weight: 500;
         }
 
-        .gm-300 { font-family: 'GmarketSans', sans-serif; font-weight: 300; }
         .gm-500 { font-family: 'GmarketSans', sans-serif; font-weight: 500; }
         .gm-700 { font-family: 'GmarketSans', sans-serif; font-weight: 700; }
 
@@ -202,22 +194,22 @@
         <div class="bg-white text-zinc-900 rounded-xl shadow-md p-5 border border-zinc-200 w-full">
             <!-- 상단 네비게이션 (제목 + 아래 중앙정렬 요약 문구) -->
             <div class="grid grid-cols-[auto_1fr_auto] items-center mb-5 px-1 gap-4">
-                <button onclick="changeMonth(-1)" class="px-3.5 py-1.5 bg-white hover:bg-zinc-50 text-zinc-700 rounded-lg transition text-xs cursor-pointer border border-zinc-300 shadow-2xs justify-self-start gm-300">&lt; 이전달</button>
+                <button onclick="changeMonth(-1)" class="px-3.5 py-1.5 bg-white hover:bg-zinc-50 text-zinc-700 rounded-lg transition text-xs cursor-pointer border border-zinc-300 shadow-2xs justify-self-start gm-500">&lt; 이전달</button>
 
                 <div class="flex flex-col items-center justify-center text-center">
                     <div class="relative inline-flex items-center justify-center">
                         <!-- 달력 상단 중앙 달 표시: 폰트 굵기 700 -->
                         <h2 id="calendar-title" class="text-2xl text-zinc-900 hl-title gm-700"></h2>
-                        <button onclick="goToday()" class="ml-2.5 px-2 py-0.5 bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 rounded text-[11px] transition cursor-pointer gm-300">오늘</button>
+                        <button onclick="goToday()" class="ml-2.5 px-2 py-0.5 bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 rounded text-[11px] transition cursor-pointer gm-500">오늘</button>
                     </div>
-                    <p id="month-summary-text" class="text-xs text-zinc-500 mt-1 text-center w-full gm-300"></p>
+                    <p id="month-summary-text" class="text-xs text-zinc-500 mt-1 text-center w-full gm-500"></p>
                 </div>
 
-                <button onclick="changeMonth(1)" class="px-3.5 py-1.5 bg-white hover:bg-zinc-50 text-zinc-700 rounded-lg transition text-xs cursor-pointer border border-zinc-300 shadow-2xs justify-self-end gm-300">다음달 &gt;</button>
+                <button onclick="changeMonth(1)" class="px-3.5 py-1.5 bg-white hover:bg-zinc-50 text-zinc-700 rounded-lg transition text-xs cursor-pointer border border-zinc-300 shadow-2xs justify-self-end gm-500">다음달 &gt;</button>
             </div>
 
-            <!-- 요일 헤더 (굵기 300) -->
-            <div class="grid grid-cols-7 text-center text-zinc-500 text-xs border-b border-zinc-200 pb-2 gm-300">
+            <!-- 요일 헤더 (굵기 500) -->
+            <div class="grid grid-cols-7 text-center text-zinc-500 text-xs border-b border-zinc-200 pb-2 gm-500">
                 <div class="text-red-500">일</div>
                 <div>월</div>
                 <div>화</div>
@@ -232,11 +224,11 @@
         </div>
     </main>
 
-    <!-- 푸터 (굵기 300) -->
-    <footer class="max-w-[1550px] mx-auto w-full px-4 py-2.5 text-zinc-600 text-xs border-t border-zinc-300/60 mt-1 mb-0 flex flex-row items-center justify-between gap-2 select-none gm-300">
-        <p class="text-left gm-300">본 사이트는 비공식 일정표로 스트리머의 사정에 따라 일정이 변경될 수 있습니다.</p>
-        <div class="flex items-center gap-3 shrink-0 gm-300">
-            <span id="admin-long-press-trigger" class="text-zinc-700 tracking-wide select-none py-1 px-1.5 rounded gm-300">made by 윤슬ツ</span>
+    <!-- 푸터 (굵기 500) -->
+    <footer class="max-w-[1550px] mx-auto w-full px-4 py-2.5 text-zinc-600 text-xs border-t border-zinc-300/60 mt-1 mb-0 flex flex-row items-center justify-between gap-2 select-none gm-500">
+        <p class="text-left gm-500">본 사이트는 비공식 일정표로 스트리머의 사정에 따라 일정이 변경될 수 있습니다.</p>
+        <div class="flex items-center gap-3 shrink-0 gm-500">
+            <span id="admin-long-press-trigger" class="text-zinc-700 tracking-wide select-none py-1 px-1.5 rounded gm-500">made by 윤슬ツ</span>
         </div>
     </footer>
 
@@ -246,7 +238,7 @@
             <h3 id="modal-date-title" class="text-lg text-red-600 mb-2 gm-700"></h3>
             <div id="modal-content-body" class="space-y-4 my-4 max-h-96 overflow-y-auto pr-1"></div>
             <div class="flex justify-end gap-2 mt-6">
-                <button onclick="closeDetailModal()" class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl text-xs transition cursor-pointer border border-zinc-300 gm-300">닫기</button>
+                <button onclick="closeDetailModal()" class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl text-xs transition cursor-pointer border border-zinc-300 gm-500">닫기</button>
             </div>
         </div>
     </div>
@@ -255,10 +247,10 @@
     <div id="admin-login-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
         <div class="bg-white border border-zinc-300 rounded-2xl max-w-sm w-full p-6 text-zinc-900 shadow-2xl my-auto">
             <h3 class="text-lg mb-1 text-zinc-800 gm-700">관리자 인증</h3>
-            <p class="text-xs text-zinc-500 mb-4 gm-300">관리자 비밀번호를 입력하세요.</p>
-            <input type="password" id="admin-pw-input" placeholder="비밀번호" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-sm mb-4 focus:outline-none focus:border-red-500 text-zinc-900 gm-300" onkeydown="if(event.key==='Enter') verifyAdmin()">
+            <p class="text-xs text-zinc-500 mb-4 gm-500">관리자 비밀번호를 입력하세요.</p>
+            <input type="password" id="admin-pw-input" placeholder="비밀번호" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-sm mb-4 focus:outline-none focus:border-red-500 text-zinc-900 gm-500" onkeydown="if(event.key==='Enter') verifyAdmin()">
             <div class="flex justify-end gap-2">
-                <button onclick="closeAdminLogin()" class="px-3.5 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl text-xs transition cursor-pointer border border-zinc-300 gm-300">취소</button>
+                <button onclick="closeAdminLogin()" class="px-3.5 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl text-xs transition cursor-pointer border border-zinc-300 gm-500">취소</button>
                 <button onclick="verifyAdmin()" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs transition cursor-pointer shadow-sm gm-500">확인</button>
             </div>
         </div>
@@ -272,7 +264,7 @@
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-zinc-100 p-3 rounded-xl border border-zinc-200 mb-6 shadow-2xs">
                 <div>
                     <h4 class="text-xs text-zinc-800 gm-500">💾 데이터 수동 백업 및 복구</h4>
-                    <p class="text-[11px] text-zinc-500 gm-300">데이터 소실 방지를 위해 주기적으로 백업 파일을 저장하세요.</p>
+                    <p class="text-[11px] text-zinc-500 gm-500">데이터 소실 방지를 위해 주기적으로 백업 파일을 저장하세요.</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <button type="button" onclick="exportDataToJson()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs transition cursor-pointer shadow-2xs gm-500">백업 다운로드</button>
@@ -292,17 +284,17 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs text-zinc-600 mb-1 gm-500">시작일 *</label>
-                        <input type="date" id="form-start-date" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-300">
+                        <input type="date" id="form-start-date" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-500">
                     </div>
                     <div>
                         <label class="block text-xs text-zinc-600 mb-1 gm-500">종료일 (연속 일정시 선택)</label>
-                        <input type="date" id="form-end-date" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-300">
+                        <input type="date" id="form-end-date" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-500">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs text-zinc-600 mb-1 gm-500">일정 유형 (휴방 여부)</label>
-                        <select id="form-type" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-300">
+                        <select id="form-type" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-500">
                             <option value="none" selected>방송 일정</option>
                             <option value="rest">휴방</option>
                             <option value="longrest">장기휴방</option>
@@ -310,7 +302,7 @@
                     </div>
                     <div>
                         <label class="block text-xs text-zinc-600 mb-1 gm-500">카테고리</label>
-                        <select id="form-game" onchange="onCategorySelectChange()" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-300">
+                        <select id="form-game" onchange="onCategorySelectChange()" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-500">
                             <option value="">없음</option>
                             <option value="소통">소통</option>
                             <option value="발로">발로</option>
@@ -322,14 +314,14 @@
                             <option value="총겜동">총겜동</option>
                             <option value="__CUSTOM__">자유입력 (공약·합방 등)</option>
                         </select>
-                        <input type="text" id="form-game-custom" placeholder="예: 공약, 합방, 멸망전 등 카테고리명 입력" class="hidden mt-1.5 w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-300">
+                        <input type="text" id="form-game-custom" placeholder="예: 공약, 합방, 멸망전 등 카테고리명 입력" class="hidden mt-1.5 w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-500">
                     </div>
                 </div>
 
                 <!-- 🎨 상세 일정 배경색 픽커 (연한 배경 + 진한 검정 글씨) -->
                 <div>
                     <label class="block text-xs text-zinc-600 mb-1.5 gm-500">📌 상세 일정 배경색 선택 (카테고리 제외 · 글씨 진한 검정)</label>
-                    <div class="flex flex-wrap gap-2 items-center gm-300" id="color-picker-group">
+                    <div class="flex flex-wrap gap-2 items-center gm-500" id="color-picker-group">
                         <button type="button" onclick="selectItemColor('default')" data-color-key="default" class="color-btn border-2 border-red-500 bg-white text-black px-2.5 py-1 rounded-lg text-xs flex items-center gap-1 transition shadow-2xs">
                             <span class="w-3 h-3 rounded-full bg-zinc-200 border border-zinc-400 inline-block"></span> 기본(흰색)
                         </button>
@@ -363,40 +355,40 @@
                 <!-- ⏳ 미확정 일정 체크박스 -->
                 <div class="flex items-center gap-2 pt-0.5">
                     <input type="checkbox" id="form-tentative" class="w-4 h-4 accent-zinc-600 rounded cursor-pointer">
-                    <label for="form-tentative" class="text-xs text-zinc-700 cursor-pointer select-none gm-300">미확정(변동 가능) 일정 · 글씨색을 연회색으로 표시 (확정 시 체크 해제)</label>
+                    <label for="form-tentative" class="text-xs text-zinc-700 cursor-pointer select-none gm-500">미확정(변동 가능) 일정 · 글씨색을 연회색으로 표시 (확정 시 체크 해제)</label>
                 </div>
 
                 <div>
                     <label class="block text-xs text-zinc-600 mb-1 gm-500">방송 일정 내용 (선택사항)</label>
-                    <input type="text" id="form-summary" placeholder="예: 솔랭, 듀오 맛종욱 · 수피 (휴방/장기휴방 선택 시 비워두세요)" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-300">
+                    <input type="text" id="form-summary" placeholder="예: 솔랭, 듀오 맛종욱 · 수피 (휴방/장기휴방 선택 시 비워두세요)" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-500">
                 </div>
 
                 <div>
                     <label class="block text-xs text-zinc-600 mb-1 gm-500">📌 하단 빨간 강조 문구 (기념일/공지사항 등)</label>
-                    <input type="text" id="form-anniversary" placeholder="예: 랭크일지, 🎉 BIRTHDAY 🎉" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-300">
+                    <input type="text" id="form-anniversary" placeholder="예: 랭크일지, 🎉 BIRTHDAY 🎉" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-500">
                 </div>
 
                 <div>
                     <label class="block text-xs text-zinc-600 mb-1 gm-500">👥 참여 멤버 (엔터로 세로 줄바꿈 작성)</label>
-                    <textarea id="form-members" rows="4" placeholder="예:&#10;도현 vs 켄&#10;수피 vs 콩석" class="w-full bg-white border border-zinc-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-red-500 leading-relaxed text-zinc-900 shadow-2xs gm-300"></textarea>
+                    <textarea id="form-members" rows="4" placeholder="예:&#10;도현 vs 켄&#10;수피 vs 콩석" class="w-full bg-white border border-zinc-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-red-500 leading-relaxed text-zinc-900 shadow-2xs gm-500"></textarea>
                 </div>
                 <div>
                     <label class="block text-xs text-zinc-600 mb-1 gm-500">📝 상세 설명 (한 줄씩 줄글로 작성)</label>
-                    <textarea id="form-desc" rows="3" placeholder="예:&#10;1부 소통&#10;2부 발로 멸망전 연습" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 leading-relaxed shadow-2xs gm-300"></textarea>
+                    <textarea id="form-desc" rows="3" placeholder="예:&#10;1부 소통&#10;2부 발로 멸망전 연습" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 leading-relaxed shadow-2xs gm-500"></textarea>
                 </div>
 
                 <!-- 🔗 다시보기/외부 링크 다중 입력 영역 -->
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label class="block text-xs text-zinc-600 gm-500">🔗 다시보기 링크 추가 (여러 개 등록 가능)</label>
-                        <button type="button" onclick="addLinkForm()" class="px-2.5 py-1 bg-zinc-200 hover:bg-zinc-300 text-zinc-800 rounded text-[11px] cursor-pointer gm-300">+ 링크 추가</button>
+                        <button type="button" onclick="addLinkForm()" class="px-2.5 py-1 bg-zinc-200 hover:bg-zinc-300 text-zinc-800 rounded text-[11px] cursor-pointer gm-500">+ 링크 추가</button>
                     </div>
                     <div id="form-links-container" class="space-y-2"></div>
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2">
-                    <button onclick="closeAdminPanel()" class="px-3.5 py-1.5 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded-lg text-xs transition cursor-pointer border border-zinc-300 gm-300">닫기</button>
-                    <button onclick="resetForm()" class="px-3.5 py-1.5 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded-lg text-xs transition cursor-pointer border border-zinc-300 gm-300">취소/초기화</button>
+                    <button onclick="closeAdminPanel()" class="px-3.5 py-1.5 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded-lg text-xs transition cursor-pointer border border-zinc-300 gm-500">닫기</button>
+                    <button onclick="resetForm()" class="px-3.5 py-1.5 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded-lg text-xs transition cursor-pointer border border-zinc-300 gm-500">취소/초기화</button>
                     <button onclick="saveSchedule()" id="save-btn" class="px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs transition cursor-pointer shadow-2xs gm-500">저장하기</button>
                 </div>
             </div>
@@ -405,7 +397,7 @@
             <div class="border-t border-zinc-200 pt-4">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3">
                     <h4 class="text-sm text-zinc-800 gm-500">📋 등록된 일정 목록</h4>
-                    <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto gm-300">
+                    <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto gm-500">
                         <select id="admin-filter-year" onchange="renderAdminList()" class="bg-white text-xs border border-zinc-300 rounded-md px-2 py-1 focus:outline-none text-zinc-800 shadow-2xs"></select>
                         <select id="admin-filter-month" onchange="renderAdminList()" class="bg-white text-xs border border-zinc-300 rounded-md px-2 py-1 focus:outline-none text-zinc-800 shadow-2xs">
                             <option value="all">전체 월</option>
@@ -431,10 +423,10 @@
                 </div>
 
                 <div class="mb-3">
-                    <input type="text" id="admin-search-input" onkeyup="renderAdminList()" placeholder="🔍 내용, 카테고리, 멤버, 기념일/공지로 검색..." class="w-full bg-white border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-900 focus:outline-none focus:border-red-500 shadow-2xs gm-300">
+                    <input type="text" id="admin-search-input" onkeyup="renderAdminList()" placeholder="🔍 내용, 카테고리, 멤버, 기념일/공지로 검색..." class="w-full bg-white border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-900 focus:outline-none focus:border-red-500 shadow-2xs gm-500">
                 </div>
 
-                <div id="admin-schedule-list" class="max-h-60 overflow-y-auto space-y-2 pr-1 text-xs gm-300"></div>
+                <div id="admin-schedule-list" class="max-h-60 overflow-y-auto space-y-2 pr-1 text-xs gm-500"></div>
             </div>
         </div>
     </div>
@@ -847,7 +839,7 @@
                 const topHeader = document.createElement('div');
                 topHeader.className = "flex items-center gap-1.5 mb-1.5";
 
-                // 달력 날짜 숫자: 가독성 500
+                // 달력 날짜 숫자: 500
                 const dayNumber = document.createElement('div');
                 if (isToday) {
                     dayNumber.className = "text-sm w-6 h-6 flex items-center justify-center rounded-full shrink-0 bg-red-600 text-white gm-500";
@@ -897,7 +889,7 @@
                     const groupBlock = document.createElement('div');
                     groupBlock.className = `flex flex-col gap-0.5 transition ${catDimmed ? 'opacity-30' : 'opacity-100'}`;
 
-                    // 카테고리는 반쪽 형광펜 스타일 (10.4px · 가독성 500)
+                    // 카테고리는 반쪽 형광펜 스타일 (10.4px · 500)
                     if (gKey !== '__NONE__') {
                         const hex = getCategoryHex(gKey);
                         const catLabel = document.createElement('div');
@@ -907,7 +899,7 @@
                         renderedLines++;
                     }
 
-                    // 상세 일정 (12.6px · 가독성 500) — 미확정일 때만 연회색 글씨 적용
+                    // 상세 일정 (12.6px · 500) — 미확정일 때만 연회색 글씨 적용
                     for (let i = 0; i < itemsInCat.length; i++) {
                         if (renderedLines >= maxLines) {
                             hasOverflow = true;
@@ -932,7 +924,7 @@
 
                 if (broadcastItems.length > 0 && hasOverflow) {
                     const moreEl = document.createElement('div');
-                    moreEl.className = "text-[11px] text-zinc-500 text-right gm-300";
+                    moreEl.className = "text-[11px] text-zinc-500 text-right gm-500";
                     moreEl.innerText = "더보기";
                     listContainer.appendChild(moreEl);
                 }
@@ -940,7 +932,7 @@
                 topGroup.appendChild(listContainer);
                 cell.appendChild(topGroup);
 
-                // 휴방 표시 (달 아이콘 + 휴방 · 굵기 300)
+                // 휴방 표시 (달 아이콘 + 휴방 · 굵기 500)
                 if (hasRestOrLongRest) {
                     const restItem = matchedSchedules.find(s => s.type === 'rest' || s.type === 'longrest');
                     const restText = restItem.type === 'longrest' ? '장기휴방' : '휴방';
@@ -954,7 +946,7 @@
                         <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                         </svg>
-                        <span class="text-[12.6px] gm-300">${restText}</span>
+                        <span class="text-[12.6px] gm-500">${restText}</span>
                     `;
                     if (broadcastItems.length === 0) {
                         restEl.classList.add('my-auto');
@@ -962,7 +954,7 @@
                     cell.appendChild(restEl);
                 }
 
-                // 하단 빨간 강조 문구 (굵기 300)
+                // 하단 빨간 강조 문구 (굵기 500)
                 const allAnniversaries = [];
                 matchedSchedules.forEach(s => {
                     if (s.anniversary && s.anniversary.trim() !== '') {
@@ -975,7 +967,7 @@
                     anniFooterContainer.className = "w-full pt-0.5 mt-auto border-t border-zinc-200/70 text-center flex flex-col items-center gap-0 z-20";
                     allAnniversaries.forEach(anni => {
                         const anniBadge = document.createElement('div');
-                        anniBadge.className = "text-[10.4px] leading-tight text-red-600 truncate w-full text-center gm-300";
+                        anniBadge.className = "text-[10.4px] leading-tight text-red-600 truncate w-full text-center gm-500";
                         anniBadge.innerText = anni;
                         anniFooterContainer.appendChild(anniBadge);
                     });
@@ -1011,7 +1003,7 @@
             body.innerHTML = '';
 
             if (matchedSchedules.length === 0) {
-                body.innerHTML = '<p class="text-zinc-500 text-center py-4 gm-300">등록된 일정이 없습니다.</p>';
+                body.innerHTML = '<p class="text-zinc-500 text-center py-4 gm-500">등록된 일정이 없습니다.</p>';
             } else {
                 const allAnniversaries = [];
                 matchedSchedules.forEach(s => {
@@ -1023,7 +1015,7 @@
                 if (allAnniversaries.length > 0) {
                     allAnniversaries.forEach(anni => {
                         const anniBox = document.createElement('div');
-                        anniBox.className = "w-full bg-red-50 border border-red-200 rounded-xl p-2 text-center text-red-600 text-xs gm-300";
+                        anniBox.className = "w-full bg-red-50 border border-red-200 rounded-xl p-2 text-center text-red-600 text-xs gm-500";
                         anniBox.innerText = anni;
                         body.appendChild(anniBox);
                     });
@@ -1044,7 +1036,7 @@
                         if (s.customLinks && Array.isArray(s.customLinks) && s.customLinks.length > 0) {
                             const linkItems = s.customLinks
                                 .filter(l => l.url && l.url.trim() !== '')
-                                .map(l => `<a href="${l.url}" target="_blank" class="text-xs text-sky-600 hover:text-sky-800 hover:underline flex items-center justify-end gap-0.5 gm-300">↗ ${l.name || '풀영상 보러가기'}</a>`)
+                                .map(l => `<a href="${l.url}" target="_blank" class="text-xs text-sky-600 hover:text-sky-800 hover:underline flex items-center justify-end gap-0.5 gm-500">↗ ${l.name || '풀영상 보러가기'}</a>`)
                                 .join('');
                             
                             if (linkItems) {
@@ -1066,8 +1058,8 @@
                             ` : ''}
 
                             ${displaySummary ? `<h4 class="text-base ${s.tentative ? 'text-zinc-400' : 'text-black'} sm:pr-28 gm-500">${displaySummary}</h4>` : ''}
-                            ${s.desc ? `<p class="text-sm text-zinc-800 leading-relaxed whitespace-pre-line gm-300">${s.desc}</p>` : ''}
-                            ${s.members ? `<div class="text-sm text-black whitespace-pre-line bg-white/80 p-2.5 rounded-lg border border-zinc-200 leading-relaxed gm-300">${s.members}</div>` : ''}
+                            ${s.desc ? `<p class="text-sm text-zinc-800 leading-relaxed whitespace-pre-line gm-500">${s.desc}</p>` : ''}
+                            ${s.members ? `<div class="text-sm text-black whitespace-pre-line bg-white/80 p-2.5 rounded-lg border border-zinc-200 leading-relaxed gm-500">${s.members}</div>` : ''}
                             ${linksHtml}
                         `;
                         body.appendChild(div);
@@ -1167,9 +1159,9 @@
             const row = document.createElement('div');
             row.className = "flex items-center gap-2 link-row";
             row.innerHTML = `
-                <input type="text" placeholder="링크 이름 (예: 풀영상 보러가기)" value="${name}" class="link-name-input w-1/3 bg-white border border-zinc-300 rounded-lg p-2 text-xs focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-300">
-                <input type="text" placeholder="웹사이트 주소 (URL)" value="${url}" class="link-url-input w-2/3 bg-white border border-zinc-300 rounded-lg p-2 text-xs focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-300">
-                <button type="button" onclick="this.parentElement.remove()" class="px-2 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg text-xs shrink-0 cursor-pointer gm-300">삭제</button>
+                <input type="text" placeholder="링크 이름 (예: 풀영상 보러가기)" value="${name}" class="link-name-input w-1/3 bg-white border border-zinc-300 rounded-lg p-2 text-xs focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-500">
+                <input type="text" placeholder="웹사이트 주소 (URL)" value="${url}" class="link-url-input w-2/3 bg-white border border-zinc-300 rounded-lg p-2 text-xs focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-500">
+                <button type="button" onclick="this.parentElement.remove()" class="px-2 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg text-xs shrink-0 cursor-pointer gm-500">삭제</button>
             `;
             container.appendChild(row);
         };
@@ -1343,10 +1335,10 @@
 
                 row.innerHTML = `
                     <div class="space-y-0.5 truncate pr-2">
-                        <div class="text-[11px] text-zinc-500 gm-300">${item.startDate} ${item.endDate ? '~ ' + item.endDate : ''}</div>
+                        <div class="text-[11px] text-zinc-500 gm-500">${item.startDate} ${item.endDate ? '~ ' + item.endDate : ''}</div>
                         <div class="text-zinc-900 truncate gm-500">${displayTitle}</div>
                     </div>
-                    <div class="flex items-center gap-1 shrink-0 gm-300">
+                    <div class="flex items-center gap-1 shrink-0 gm-500">
                         <button onclick="moveSchedule('${item.id}', -2)" title="위로 2칸" class="px-1.5 py-1 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded text-[10px] cursor-pointer">▲2</button>
                         <button onclick="moveSchedule('${item.id}', -1)" title="위로 1칸" class="px-1.5 py-1 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded text-[10px] cursor-pointer">▲</button>
                         <button onclick="moveSchedule('${item.id}', 1)" title="아래로 1칸" class="px-1.5 py-1 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded text-[10px] cursor-pointer">▼</button>
