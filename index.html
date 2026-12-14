@@ -6,6 +6,8 @@
     <title>방송 일정표</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- 제목 전용 Pretendard 폰트 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
     <style>
         @font-face {
             font-family: 'GmarketSans';
@@ -29,6 +31,13 @@
 
         .gm-500 { font-family: 'GmarketSans', sans-serif; font-weight: 500; }
         .gm-700 { font-family: 'GmarketSans', sans-serif; font-weight: 700; }
+
+        /* 상단 메인 타이틀 전용 (Pretendard 900) */
+        .brand-title {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+        }
 
         /* 월 타이틀 전용 형광펜 하이라이트 ('전체' 자두빛에서 살짝 연해진 톤) */
         .hl-title {
@@ -59,11 +68,11 @@
     <header class="w-full bg-[#F4F6F9] border-b border-zinc-200/90 relative overflow-visible">
         <div class="max-w-[1550px] mx-auto px-4 pt-8 pb-4 flex flex-row items-center justify-between gap-6">
             
-            <!-- 형광펜 밑줄 제거된 깔끔한 타이틀 (기존 스타일 유지) -->
+            <!-- 상단 메인 타이틀 -->
             <div class="text-left z-10 min-w-0 shrink-0">
-                <h1 class="text-4xl font-black tracking-tight text-black whitespace-nowrap flex items-center gap-2">
-                    <span>DOHYEON</span>
-                    <span class="text-red-600">CALENDAR</span>
+                <h1 class="brand-title text-[38px] leading-none text-black whitespace-nowrap flex items-center gap-2">
+                    <span class="text-black">DOHYEON</span>
+                    <span class="text-[#FF0000]">CALENDAR</span>
                 </h1>
             </div>
             
@@ -329,7 +338,7 @@
                             <span class="w-3 h-3 rounded-full bg-amber-100 border border-amber-300 inline-block"></span> 연노랑
                         </button>
                         <button type="button" onclick="selectItemColor('orange')" data-color-key="orange" class="color-btn border border-zinc-300 bg-orange-50 text-black px-2.5 py-1 rounded-lg text-xs flex items-center gap-1 transition shadow-2xs">
-                            <span class="w-3 h-3 rounded-full bg-orange-100 border border-orange-300 inline-block"></span> 연주황
+                            <span class="w-3 h-3 rounded-full bg-orange-100 border border-amber-300 inline-block"></span> 연주황
                         </button>
                         <button type="button" onclick="selectItemColor('pink')" data-color-key="pink" class="color-btn border border-zinc-300 bg-pink-50 text-black px-2.5 py-1 rounded-lg text-xs flex items-center gap-1 transition shadow-2xs">
                             <span class="w-3 h-3 rounded-full bg-pink-100 border border-pink-300 inline-block"></span> 연분홍
