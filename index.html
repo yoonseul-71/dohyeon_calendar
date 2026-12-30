@@ -150,7 +150,7 @@
                     </div>
                 </div>
 
-                <!-- 5. 🦊 도현 이모티콘 -->
+                <!-- 5. 도현 이모티콘 -->
                 <div class="relative group flex items-center justify-center">
                     <a href="https://ogqmarket.sooplive.com/emoticon/63fee49b8e6ff" target="_blank" class="w-9 h-9 bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-700 rounded-full flex items-center justify-center transition shadow-md hover:scale-105 active:scale-95 p-1.5">
                         <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">
@@ -175,7 +175,7 @@
                     </div>
                 </div>
 
-                <!-- 6. 🦊 도현 움직이는 이모티콘 -->
+                <!-- 6. 도현 움직이는 이모티콘 -->
                 <div class="relative group flex items-center justify-center">
                     <a href="https://ogqmarket.sooplive.com/emoticon/65c3ea120a90d" target="_blank" class="w-9 h-9 bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-700 rounded-full flex items-center justify-center transition shadow-md hover:scale-105 active:scale-95 p-1.5">
                         <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">
@@ -199,19 +199,16 @@
                 </div>
             </nav>
         </div>
-        <!-- 쨍하고 밝은 레드 그라데이션 포인트 라인 -->
         <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-rose-600 to-red-400"></div>
     </header>
 
     <!-- 메인 콘텐츠 -->
     <main class="max-w-[1550px] mx-auto px-4 pt-5 pb-0">
         
-        <!-- 해당 달 카테고리 모음 & 연도/월 선택 바 (폰트 굵기 500) -->
+        <!-- 카테고리 필터 바 & 연도/월 선택 -->
         <div class="flex flex-row items-center justify-between gap-4 mb-4 bg-[#EDF0F4] px-4 py-2.5 rounded-xl border border-zinc-200/90 shadow-2xs gm-500">
-            <!-- 현재 달에 작성된 카테고리만 동적 표시 (휴방 제외) -->
             <div id="category-filter-bar" class="flex flex-wrap items-center justify-start gap-5 text-[13.5px] text-zinc-800 gm-500"></div>
 
-            <!-- 연도/월 선택 박스 -->
             <div class="flex items-center gap-2 shrink-0 gm-500">
                 <select id="year-select" onchange="onSelectYearMonth()" class="bg-white text-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-300 text-sm focus:outline-none focus:border-red-500 cursor-pointer shadow-2xs gm-500"></select>
                 <select id="month-select" onchange="onSelectYearMonth()" class="bg-white text-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-300 text-sm focus:outline-none focus:border-red-500 cursor-pointer shadow-2xs gm-500"></select>
@@ -220,13 +217,11 @@
 
         <!-- 캘린더 본체 -->
         <div class="bg-white text-zinc-900 rounded-xl shadow-md p-5 border border-zinc-200 w-full">
-            <!-- 상단 네비게이션 (제목 + 아래 중앙정렬 요약 문구) -->
             <div class="grid grid-cols-[auto_1fr_auto] items-center mb-5 px-1 gap-4">
                 <button onclick="changeMonth(-1)" class="px-3.5 py-1.5 bg-white hover:bg-zinc-50 text-zinc-700 rounded-lg transition text-xs cursor-pointer border border-zinc-300 shadow-2xs justify-self-start gm-500">&lt; 이전달</button>
 
                 <div class="flex flex-col items-center justify-center text-center">
                     <div class="relative inline-flex items-center justify-center">
-                        <!-- 달력 상단 중앙 달 표시: 폰트 굵기 700 -->
                         <h2 id="calendar-title" class="text-2xl text-zinc-900 hl-title gm-700"></h2>
                         <button onclick="goToday()" class="ml-2.5 px-2 py-0.5 bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 rounded text-[11px] transition cursor-pointer gm-500">오늘</button>
                     </div>
@@ -236,7 +231,6 @@
                 <button onclick="changeMonth(1)" class="px-3.5 py-1.5 bg-white hover:bg-zinc-50 text-zinc-700 rounded-lg transition text-xs cursor-pointer border border-zinc-300 shadow-2xs justify-self-end gm-500">다음달 &gt;</button>
             </div>
 
-            <!-- 요일 헤더 (굵기 500) -->
             <div class="grid grid-cols-7 text-center text-zinc-500 text-xs border-b border-zinc-200 pb-2 gm-500">
                 <div class="text-red-500">일</div>
                 <div>월</div>
@@ -247,12 +241,11 @@
                 <div>토</div>
             </div>
 
-            <!-- 날짜 그리드 -->
             <div id="calendar-grid" class="grid grid-cols-7 border-l border-zinc-200"></div>
         </div>
     </main>
 
-    <!-- 푸터 (굵기 500) -->
+    <!-- 푸터 -->
     <footer class="max-w-[1550px] mx-auto w-full px-4 py-2.5 text-zinc-600 text-xs border-t border-zinc-300/60 mt-1 mb-0 flex flex-row items-center justify-between gap-2 select-none gm-500">
         <p class="text-left gm-500">본 사이트는 비공식 일정표로 스트리머의 사정에 따라 일정이 변경될 수 있습니다.</p>
         <div class="flex items-center gap-3 shrink-0 gm-500">
@@ -260,7 +253,7 @@
         </div>
     </footer>
 
-    <!-- [모달 1] 날짜 클릭 시 상세 팝업 -->
+    <!-- [모달 1] 상세 팝업 -->
     <div id="detail-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
         <div class="bg-white border border-zinc-200 rounded-2xl max-w-lg w-full p-6 text-zinc-900 shadow-2xl relative my-auto">
             <h3 id="modal-date-title" class="text-lg text-red-600 mb-2 gm-700"></h3>
@@ -332,7 +325,7 @@
                         <label class="block text-xs text-zinc-600 mb-1 gm-500">카테고리</label>
                         <select id="form-game" onchange="onCategorySelectChange()" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 shadow-2xs gm-500">
                             <option value="">없음</option>
-                            <option value="소통">소통</option>
+                            <option value="소통">💬</option>
                             <option value="발로">발로</option>
                             <option value="마크">마크</option>
                             <option value="롤">롤</option>
@@ -346,7 +339,7 @@
                     </div>
                 </div>
 
-                <!-- 일정 글씨색 선택 (선택한 항목만 적용, 나머지/미지정 기본 검정) -->
+                <!-- 일정 글씨색 선택 -->
                 <div>
                     <label class="block text-xs text-zinc-600 mb-1.5 gm-500">📌 일정 글씨색 선택 (선택한 항목만 적용 · 그 외 기본 검정)</label>
                     <div class="flex flex-wrap gap-2 items-center gm-500" id="color-picker-group">
@@ -378,7 +371,7 @@
                     </div>
                 </div>
 
-                <!-- ⏳ 미확정 일정 체크박스 -->
+                <!-- 미확정 일정 체크박스 -->
                 <div class="flex items-center gap-2 pt-0.5">
                     <input type="checkbox" id="form-tentative" class="w-4 h-4 accent-zinc-600 rounded cursor-pointer">
                     <label for="form-tentative" class="text-xs text-zinc-700 cursor-pointer select-none gm-500">미확정(변동 가능) 일정 · 글씨색을 연회색으로 표시 (확정 시 체크 해제)</label>
@@ -403,7 +396,7 @@
                     <textarea id="form-desc" rows="3" placeholder="예:&#10;1부 소통&#10;2부 발로 멸망전 연습" class="w-full bg-white border border-zinc-300 rounded-lg p-2 text-sm focus:outline-none focus:border-red-500 text-zinc-900 leading-relaxed shadow-2xs gm-500"></textarea>
                 </div>
 
-                <!-- 🔗 다시보기/외부 링크 다중 입력 영역 -->
+                <!-- 다시보기/외부 링크 다중 입력 영역 -->
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label class="block text-xs text-zinc-600 gm-500">🔗 다시보기 링크 추가 (여러 개 등록 가능)</label>
@@ -485,31 +478,35 @@
 
         const PRESET_CATEGORIES = ['소통', '발로', '옵치', '롤', '마크', '종겜', '배그', '총겜동'];
 
-        // 카테고리 상단 형광펜 색상 맵 (총겜동 밑줄은 기존 #2dd4bf 유지)
         const CATEGORY_HEX = {
-            '소통': '#e4e4e7', // 연회색
-            '발로': '#fbcfe8', // 분홍
-            '옵치': '#c7d2fe', // 남색
-            '롤':   '#d9f99d', // 연두
-            '마크': '#bae6fd', // 하늘
-            '종겜': '#e9d5ff', // 보라
-            '배그': '#fed7aa', // 주황
-            '총겜동': '#2dd4bf' // 민트
+            '소통': '#e4e4e7',
+            '발로': '#fbcfe8',
+            '옵치': '#c7d2fe',
+            '롤':   '#d9f99d',
+            '마크': '#bae6fd',
+            '종겜': '#e9d5ff',
+            '배그': '#fed7aa',
+            '총겜동': '#2dd4bf'
         };
 
         const CUSTOM_CATEGORY_HEX = '#ffedd5';
         const ALL_FILTER_HEX = '#fecdd3';
 
-        // 허용된 글씨색 7종 (이외 값은 기본 검정색으로 정규화)
         const ALLOWED_TEXT_COLORS = {
-            default: '#18181b', // 기본(검정색)
-            yellow:  '#a16207', // 채도 낮은 노랑/머스타드 + 왕관 아이콘
-            pink:    '#be185d', // 로즈
-            blue:    '#0369a1', // 블루
-            green:   '#065f46', // 진한 딥에메랄드/포레스트 그린
-            purple:  '#6d28d9', // 보라색
-            brown:   '#5C4033'  // 초코브라운
+            default: '#18181b',
+            yellow:  '#a16207',
+            pink:    '#be185d',
+            blue:    '#0369a1',
+            green:   '#065f46',
+            purple:  '#6d28d9',
+            brown:   '#5C4033'
         };
+
+        function getCategoryDisplayName(catName) {
+            const trimmed = (catName || '').trim();
+            if (trimmed === '소통') return '💬';
+            return trimmed;
+        }
 
         function normalizeColorKey(colorKey) {
             return Object.prototype.hasOwnProperty.call(ALLOWED_TEXT_COLORS, colorKey)
@@ -645,7 +642,7 @@
                     isSelected ? 'hl-full' : 'hl-half opacity-85 hover:opacity-100'
                 }`;
                 btn.style.setProperty('--hl-color', hex);
-                btn.innerText = cat;
+                btn.innerText = getCategoryDisplayName(cat);
                 btn.onclick = () => window.selectCategory(cat);
                 bar.appendChild(btn);
             });
@@ -669,9 +666,7 @@
             const m = month + 1;
             const mmdd = String(m).padStart(2, '0') + String(day).padStart(2, '0');
 
-            const fixedHolidays = [
-                '0101', '0301', '0505', '0606', '0815', '1003', '1009', '1225'
-            ];
+            const fixedHolidays = ['0101', '0301', '0505', '0606', '0815', '1003', '1009', '1225'];
             if (fixedHolidays.includes(mmdd)) return true;
 
             const variableHolidays = {
@@ -682,11 +677,7 @@
                 2028: ['0126', '0127', '0128', '0502', '1002', '1003', '1004', '1005']
             };
 
-            if (variableHolidays[year] && variableHolidays[year].includes(mmdd)) {
-                return true;
-            }
-
-            return false;
+            return Boolean(variableHolidays[year] && variableHolidays[year].includes(mmdd));
         }
 
         document.addEventListener('keydown', function(event) {
@@ -705,18 +696,15 @@
                     window.openAdminLogin();
                 }, 1200);
             };
-
             const cancelPress = () => {
                 if (pressTimer) {
                     clearTimeout(pressTimer);
                     pressTimer = null;
                 }
             };
-
             triggerEl.addEventListener('touchstart', startPress);
             triggerEl.addEventListener('touchend', cancelPress);
             triggerEl.addEventListener('touchmove', cancelPress);
-            
             triggerEl.addEventListener('mousedown', startPress);
             triggerEl.addEventListener('mouseup', cancelPress);
             triggerEl.addEventListener('mouseleave', cancelPress);
@@ -725,8 +713,7 @@
         window.selectItemColor = function(colorKey) {
             const normalizedKey = normalizeColorKey(colorKey);
             document.getElementById('form-item-color').value = normalizedKey;
-            const buttons = document.querySelectorAll('.color-btn');
-            buttons.forEach(btn => {
+            document.querySelectorAll('.color-btn').forEach(btn => {
                 if (btn.getAttribute('data-color-key') === normalizedKey) {
                     btn.classList.remove('border-zinc-300');
                     btn.classList.add('border-2', 'border-red-500');
@@ -788,9 +775,7 @@
         };
 
         function formatDateStr(year, month, day) {
-            const m = String(month + 1).padStart(2, '0');
-            const d = String(day).padStart(2, '0');
-            return `${year}-${m}-${d}`;
+            return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         }
 
         function updateMonthSummaryText(year, month, totalDays) {
@@ -853,7 +838,6 @@
                     const item = schedules[id];
                     const start = item.startDate;
                     const end = item.endDate || item.startDate;
-
                     if (dateStr >= start && dateStr <= end) {
                         matchedSchedules.push({ id, ...item });
                     }
@@ -868,10 +852,7 @@
                 let bgStyle = hasRestOrLongRest
                     ? "bg-[#F5F6F8] hover:bg-[#EEF0F3] text-zinc-600"
                     : "bg-white hover:bg-zinc-50/70";
-
-                if (activeCategory !== 'ALL' && !dayHasActiveMatch) {
-                    bgStyle += " opacity-40";
-                }
+                if (activeCategory !== 'ALL' && !dayHasActiveMatch) bgStyle += " opacity-40";
 
                 cell.className = cellBaseClass + bgStyle;
                 cell.onclick = () => window.openDetailModal(dateStr, matchedSchedules);
@@ -885,7 +866,6 @@
                 const topHeader = document.createElement('div');
                 topHeader.className = "flex items-center gap-1.5 mb-1.5";
 
-                // 달력 날짜 숫자 (기존 오늘 원형 배지 유지)
                 const dayNumber = document.createElement('div');
                 if (isToday) {
                     dayNumber.className = "text-sm w-6 h-6 flex items-center justify-center rounded-full shrink-0 bg-red-600 text-white gm-500";
@@ -924,10 +904,7 @@
                 let hasOverflow = false;
 
                 for (let gKey of groupOrder) {
-                    if (renderedLines >= maxLines) {
-                        hasOverflow = true;
-                        break;
-                    }
+                    if (renderedLines >= maxLines) { hasOverflow = true; break; }
                     const itemsInCat = groupedMap.get(gKey);
                     const catDimmed = activeCategory !== 'ALL' && gKey !== activeCategory;
 
@@ -938,16 +915,13 @@
                         const hex = getCategoryHex(gKey);
                         const catLabel = document.createElement('div');
                         catLabel.className = "leading-none";
-                        catLabel.innerHTML = `<span class="inline-block text-[10.4px] text-black hl-half gm-500" style="--hl-color:${hex}">${gKey}</span>`;
+                        catLabel.innerHTML = `<span class="inline-block text-[10.4px] text-black hl-half gm-500" style="--hl-color:${hex}">${getCategoryDisplayName(gKey)}</span>`;
                         groupBlock.appendChild(catLabel);
                         renderedLines++;
                     }
 
                     for (let i = 0; i < itemsInCat.length; i++) {
-                        if (renderedLines >= maxLines) {
-                            hasOverflow = true;
-                            break;
-                        }
+                        if (renderedLines >= maxLines) { hasOverflow = true; break; }
                         const sch = itemsInCat[i];
                         const textColor = getItemTextColor(sch);
                         const itemDimmed = activeCategory !== 'ALL' && !isScheduleHighlighted(sch);
@@ -990,17 +964,13 @@
                         </svg>
                         <span class="text-[12.6px] gm-500">${restText}</span>
                     `;
-                    if (broadcastItems.length === 0) {
-                        restEl.classList.add('my-auto');
-                    }
+                    if (broadcastItems.length === 0) restEl.classList.add('my-auto');
                     cell.appendChild(restEl);
                 }
 
                 const allAnniversaries = [];
                 matchedSchedules.forEach(s => {
-                    if (s.anniversary && s.anniversary.trim() !== '') {
-                        allAnniversaries.push(s.anniversary.trim());
-                    }
+                    if (s.anniversary && s.anniversary.trim() !== '') allAnniversaries.push(s.anniversary.trim());
                 });
 
                 if (allAnniversaries.length > 0) {
@@ -1021,13 +991,8 @@
 
         window.changeMonth = function(direction) {
             currentMonth += direction;
-            if (currentMonth > 11) {
-                currentMonth = 0;
-                currentYear++;
-            } else if (currentMonth < 0) {
-                currentMonth = 11;
-                currentYear--;
-            }
+            if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+            else if (currentMonth < 0) { currentMonth = 11; currentYear--; }
             renderCalendar();
         };
 
@@ -1047,19 +1012,15 @@
             } else {
                 const allAnniversaries = [];
                 matchedSchedules.forEach(s => {
-                    if (s.anniversary && s.anniversary.trim() !== '') {
-                        allAnniversaries.push(s.anniversary.trim());
-                    }
+                    if (s.anniversary && s.anniversary.trim() !== '') allAnniversaries.push(s.anniversary.trim());
                 });
 
-                if (allAnniversaries.length > 0) {
-                    allAnniversaries.forEach(anni => {
-                        const anniBox = document.createElement('div');
-                        anniBox.className = "w-full bg-red-50 border border-red-200 rounded-xl p-2 text-center text-red-600 text-xs gm-500";
-                        anniBox.innerText = anni;
-                        body.appendChild(anniBox);
-                    });
-                }
+                allAnniversaries.forEach(anni => {
+                    const anniBox = document.createElement('div');
+                    anniBox.className = "w-full bg-red-50 border border-red-200 rounded-xl p-2 text-center text-red-600 text-xs gm-500";
+                    anniBox.innerText = anni;
+                    body.appendChild(anniBox);
+                });
 
                 matchedSchedules.forEach(s => {
                     if (s.summary || s.desc || s.members || s.type === 'rest' || s.type === 'longrest') {
@@ -1078,7 +1039,6 @@
                                 .filter(l => l.url && l.url.trim() !== '')
                                 .map(l => `<a href="${l.url}" target="_blank" class="text-xs text-sky-600 hover:text-sky-800 hover:underline flex items-center justify-end gap-0.5 gm-500">↗ ${l.name || '풀영상 보러가기'}</a>`)
                                 .join('');
-                            
                             if (linkItems) {
                                 linksHtml = `<div class="mt-1 sm:mt-0 sm:absolute sm:top-3.5 sm:right-4 flex flex-col items-start sm:items-end gap-1 z-10">${linkItems}</div>`;
                             }
@@ -1092,11 +1052,10 @@
                             ${s.game ? `
                             <div class="flex items-center gap-2 text-xs sm:pr-28">
                                 <span class="text-black hl-half gm-500" style="--hl-color:${hex}">
-                                    ${s.game}
+                                    ${getCategoryDisplayName(s.game)}
                                 </span>
                             </div>
                             ` : ''}
-
                             ${displaySummary ? `<h4 class="schedule-text-item text-base sm:pr-28 gm-500" style="--item-color:${textColor};">${hasTrophyIcon(s) ? getTrophySvgHtml() : ''}${displaySummary}</h4>` : ''}
                             ${s.desc ? `<p class="text-sm text-zinc-800 leading-relaxed whitespace-pre-line gm-500">${s.desc}</p>` : ''}
                             ${s.members ? `<div class="text-sm text-black whitespace-pre-line bg-zinc-50 p-2.5 rounded-lg border border-zinc-200 leading-relaxed gm-500">${s.members}</div>` : ''}
@@ -1128,17 +1087,9 @@
 
         window.verifyAdmin = function() {
             const pwInput = document.getElementById('admin-pw-input').value.trim();
-            if (!pwInput) {
-                alert('비밀번호를 입력해주세요.');
-                return;
-            }
-
-            if (pwInput === checkPass) {
-                closeAdminLogin();
-                openAdminPanel();
-            } else {
-                alert('비밀번호가 틀렸습니다.');
-            }
+            if (!pwInput) { alert('비밀번호를 입력해주세요.'); return; }
+            if (pwInput === checkPass) { closeAdminLogin(); openAdminPanel(); }
+            else { alert('비밀번호가 틀렸습니다.'); }
         };
 
         window.openAdminPanel = function() {
@@ -1162,8 +1113,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(schedules, null, 2));
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
-            const dateStr = new Date().toISOString().slice(0, 10);
-            downloadAnchor.setAttribute("download", `dohyeon_calendar_backup_${dateStr}.json`);
+            downloadAnchor.setAttribute("download", `dohyeon_calendar_backup_${new Date().toISOString().slice(0, 10)}.json`);
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             downloadAnchor.remove();
@@ -1172,7 +1122,6 @@
         window.importDataFromJson = function(event) {
             const file = event.target.files[0];
             if (!file) return;
-
             const reader = new FileReader();
             reader.onload = function(e) {
                 try {
@@ -1182,9 +1131,7 @@
                             alert('백업 데이터가 성공적으로 복구되었습니다!');
                             renderAdminList();
                             renderCalendar();
-                        }).catch(err => {
-                            alert('복구 실패: ' + err.message);
-                        });
+                        }).catch(err => alert('복구 실패: ' + err.message));
                     }
                 } catch (err) {
                     alert('올바른 JSON 백업 파일이 아닙니다.');
@@ -1240,15 +1187,10 @@
             document.querySelectorAll('.link-row').forEach(row => {
                 const name = row.querySelector('.link-name-input').value.trim();
                 const url = row.querySelector('.link-url-input').value.trim();
-                if (url) {
-                    customLinks.push({ name, url });
-                }
+                if (url) customLinks.push({ name, url });
             });
 
-            if (!startDate) {
-                alert('시작일을 입력해주세요.');
-                return;
-            }
+            if (!startDate) { alert('시작일을 입력해주세요.'); return; }
 
             let order = 0;
             const existingItem = schedules[id];
@@ -1257,10 +1199,8 @@
             } else {
                 let maxOrder = -1;
                 for (let key in schedules) {
-                    if (schedules[key].startDate === startDate) {
-                        if (schedules[key].order !== undefined && schedules[key].order > maxOrder) {
-                            maxOrder = schedules[key].order;
-                        }
+                    if (schedules[key].startDate === startDate && schedules[key].order !== undefined && schedules[key].order > maxOrder) {
+                        maxOrder = schedules[key].order;
                     }
                 }
                 order = maxOrder + 1;
@@ -1273,9 +1213,7 @@
                 resetForm();
                 renderAdminList();
                 renderCalendar();
-            }).catch((error) => {
-                alert('저장 실패: ' + error.message);
-            });
+            }).catch((error) => alert('저장 실패: ' + error.message));
         };
 
         window.moveSchedule = function(id, offset) {
@@ -1284,20 +1222,14 @@
 
             let sameDateItems = [];
             for (let key in schedules) {
-                if (schedules[key].startDate === targetItem.startDate) {
-                    sameDateItems.push({ id: key, ...schedules[key] });
-                }
+                if (schedules[key].startDate === targetItem.startDate) sameDateItems.push({ id: key, ...schedules[key] });
             }
-
             sameDateItems.sort((a, b) => (a.order !== undefined ? a.order : 0) - (b.order !== undefined ? b.order : 0));
 
             const currentIndex = sameDateItems.findIndex(item => item.id === id);
             if (currentIndex === -1) return;
 
-            let newIndex = currentIndex + offset;
-            if (newIndex < 0) newIndex = 0;
-            if (newIndex >= sameDateItems.length) newIndex = sameDateItems.length - 1;
-
+            let newIndex = Math.max(0, Math.min(sameDateItems.length - 1, currentIndex + offset));
             if (newIndex === currentIndex) return;
 
             const [movedItem] = sameDateItems.splice(currentIndex, 1);
@@ -1312,9 +1244,7 @@
             update(ref(db), updates).then(() => {
                 renderAdminList();
                 renderCalendar();
-            }).catch((error) => {
-                alert('순서 변경 실패: ' + error.message);
-            });
+            }).catch((error) => alert('순서 변경 실패: ' + error.message));
         };
 
         window.renderAdminList = function() {
@@ -1328,32 +1258,21 @@
             const keyword = document.getElementById('admin-search-input').value.toLowerCase();
 
             let items = [];
-            for (let id in schedules) {
-                items.push({ id, ...schedules[id] });
-            }
+            for (let id in schedules) items.push({ id, ...schedules[id] });
 
             items = items.filter(item => {
-                const sDate = item.startDate;
-                const [y, m, d] = sDate.split('-');
-
+                const [y, m, d] = item.startDate.split('-');
                 if (filterYear !== 'all' && y !== filterYear) return false;
                 if (filterMonth !== 'all' && parseInt(m) - 1 !== parseInt(filterMonth)) return false;
                 if (filterDay !== 'all' && parseInt(d) !== parseInt(filterDay)) return false;
-
                 if (keyword) {
-                    const matchText = `${item.summary} ${item.game} ${item.members} ${item.anniversary} ${item.desc}`.toLowerCase();
+                    const matchText = `${item.summary} ${item.game} ${getCategoryDisplayName(item.game)} ${item.members} ${item.anniversary} ${item.desc}`.toLowerCase();
                     if (!matchText.includes(keyword)) return false;
                 }
                 return true;
             });
 
-            items.sort((a, b) => {
-                if (sortOrder === 'desc') {
-                    return b.startDate.localeCompare(a.startDate);
-                } else {
-                    return a.startDate.localeCompare(b.startDate);
-                }
-            });
+            items.sort((a, b) => sortOrder === 'desc' ? b.startDate.localeCompare(a.startDate) : a.startDate.localeCompare(b.startDate));
 
             if (items.length === 0) {
                 listEl.innerHTML = '<p class="text-zinc-500 text-center py-4">등록된 일정이 없습니다.</p>';
@@ -1365,13 +1284,8 @@
                 row.className = "flex items-center justify-between bg-zinc-50 p-2.5 rounded-lg border border-zinc-200 shadow-2xs";
                 
                 let displayTitle = item.type === 'longrest' ? '장기휴방' : (item.type === 'rest' ? '휴방' : (item.summary && item.summary.trim() !== '' ? item.summary : (item.anniversary && item.anniversary.trim() !== '' ? item.anniversary : (item.desc || '(내용 없음)'))));
-                
-                if (item.game && item.game.trim() !== '') {
-                    displayTitle = `[${item.game}] ${displayTitle}`;
-                }
-                if (item.tentative) {
-                    displayTitle = `(미확정) ${displayTitle}`;
-                }
+                if (item.game && item.game.trim() !== '') displayTitle = `[${getCategoryDisplayName(item.game)}] ${displayTitle}`;
+                if (item.tentative) displayTitle = `(미확정) ${displayTitle}`;
 
                 row.innerHTML = `
                     <div class="space-y-0.5 truncate pr-2">
@@ -1410,9 +1324,7 @@
             const linksContainer = document.getElementById('form-links-container');
             linksContainer.innerHTML = '';
             if (item.customLinks && Array.isArray(item.customLinks)) {
-                item.customLinks.forEach(l => {
-                    addLinkForm(l.name || '', l.url || '');
-                });
+                item.customLinks.forEach(l => addLinkForm(l.name || '', l.url || ''));
             }
 
             document.getElementById('form-mode-title').innerText = '일정 수정';
@@ -1425,9 +1337,7 @@
                     alert('삭제되었습니다.');
                     renderAdminList();
                     renderCalendar();
-                }).catch((error) => {
-                    alert('삭제 실패: ' + error.message);
-                });
+                }).catch((error) => alert('삭제 실패: ' + error.message));
             }
         };
 
